@@ -4,11 +4,21 @@
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lim = (v, a, b) => Math.min(b, Math.max(a, v));
 
+  /* ---------- menu de serviços ---------- */
+  const btnMega = document.getElementById("btn-mega"), mega = document.getElementById("mega");
+  if (btnMega && mega) {
+    const abre = (sim) => { btnMega.setAttribute("aria-expanded", String(sim)); mega.hidden = !sim; };
+    btnMega.addEventListener("click", () => abre(mega.hidden));
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !mega.hidden) { abre(false); btnMega.focus(); } });
+    document.addEventListener("click", (ev) => { if (!mega.hidden && !ev.target.closest(".menu__serv")) abre(false); });
+    mega.addEventListener("click", (ev) => { if (ev.target.closest("a")) abre(false); });
+  }
+
   /* ---------- fachada ---------- */
   const svg = document.getElementById("fachada");
   if (svg) {
     const corte = document.getElementById("corte"), corda = document.getElementById("corda"), pintor = document.getElementById("pintor");
-    const faixa = document.getElementById("altura"), heroi = document.getElementById("inicio");
+    const faixa = document.getElementById("altura"), heroi = svg.closest("section");
     const Y0 = 110, Y1 = 496;
     let base = 0.4, rolagem = 0, pedido = 0;
     const desenha = () => {
